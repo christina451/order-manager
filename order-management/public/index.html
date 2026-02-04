@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Order Management System</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('products')">Products</button>
+            <button class="tab" onclick="showTab('orders')">Orders</button>
+            <button class="tab" onclick="showTab('create-order')">Create Order</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products-tab" class="tab-content active">
+            <h2>Available Products</h2>
+            <table id="products-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders-tab" class="tab-content">
+            <h2>All Orders</h2>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Create Order Tab -->
+        <div id="create-order-tab" class="tab-content">
+            <h2>Create New Order</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="customer-select">Customer:</label>
+                    <select id="customer-select" required>
+                        <option value="">Select a customer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <h3>Order Items</h3>
+                    <div id="order-items">
+                        <div class="order-item">
+                            <select class="product-select" required>
+                                <option value="">Select product</option>
+                            </select>
+                            <input type="number" class="quantity-input" placeholder="Quantity" min="1" required>
+                            <button type="button" class="remove-item" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addItem()">Add Item</button>
+                </div>
+
+                <button type="submit">Create Order</button>
+            </form>
+            <div id="message"></div>
+        </div>
+
+        <!-- Order Details Modal -->
+        <div id="order-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>Order Details</h2>
+                <div id="order-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
